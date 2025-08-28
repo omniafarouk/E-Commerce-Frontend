@@ -1,0 +1,48 @@
+<div class="w-50 m-auto mt-5 p-4 rounded-3 bg-success-subtle shadow-lg">
+  <h3 class="text-center mb-4 text-success">Login</h3>
+
+  <form [formGroup]="login" (ngSubmit)="sendData()">
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="email" class="form-label fw-bold">Email</label>
+      <input formControlName="email" id="email" class="form-control" type="email" placeholder="Enter your email">
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <label for="password" class="form-label fw-bold">Password</label>
+      <input formControlName="password" id="password" class="form-control" type="password" placeholder="Enter your password">
+    </div>
+
+    <div class="mb-3 d-flex justify-content-center">
+            <a class="link" role="button" routerLink="/resetpassword"> Forgot Your Password?</a>
+    </div>
+
+    <!-- Role Selection -->
+    <div class="mb-3">
+      <label class="form-label fw-bold">Select Role</label>
+      <div class="d-flex gap-4">
+        <div class="form-check">
+            <label>
+                <input type="radio" formControlName="role" name="role" value="regUser" checked> Regular User
+            </label>
+        </div>
+        <div class="form-check">
+            <label>
+                <input type="radio" formControlName="role" name="role" value="admin"> Admin
+            </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Button -->
+    <button [disabled]="login.invalid" class="btn btn-success w-100 mt-3">
+      Login
+    </button>
+    <div class="my-3 d-flex justify-content-center gap-3">
+        <p class="text-muted"> Don't have an account?</p>
+        <a class="link" role="button" routerLink="/signup"> Sign Up </a>
+    </div>
+  </form>
+</div>

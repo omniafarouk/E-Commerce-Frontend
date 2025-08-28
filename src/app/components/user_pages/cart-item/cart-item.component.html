@@ -1,0 +1,19 @@
+<div class="card mb-3 p-3 d-flex flex-row align-items-center">
+  <img [src]="cartItem.product.image_url ? cartItem.product.image_url : 'assets/blank-page.jpg' " alt="{{cartItem.product.name}}" class="img-thumbnail me-3" style="width: 80px; height: 80px;">
+  
+  <div class="flex-grow-1 ">
+    <h5>{{ cartItem.product.name }}</h5>
+    <div class="d-flex justify-content-between">
+        <p class="text-muted">${{ cartItem.product.price }}</p>      <!--can add a currency pipe instead of the fixed dollar sign-->
+        
+        <div class="d-flex align-items-center">
+            <button class="btn btn-sm btn-outline-secondary me-2" (click)="changeQuantity(-1)">-</button>
+            <span>{{ cartItem.quantity }}</span>
+            <button class="btn btn-sm btn-outline-secondary ms-2" (click)="changeQuantity(1)">+</button>
+            <button class="btn btn-danger btn-sm ms-3">Remove</button>
+        </div>
+    </div>
+  </div>
+  
+  
+</div>

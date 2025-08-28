@@ -1,0 +1,11 @@
+<app-search-bar></app-search-bar>
+<div class="container bg-success-subtle my-3">
+    
+    <div class="row">
+       @for (product of PRODUCTS; track product._id) {
+        <app-product-item class="col-md-4 my-2" [product]="product">
+
+        </app-product-item>
+       }
+    </div>
+</div>

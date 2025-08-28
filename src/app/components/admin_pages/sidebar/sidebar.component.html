@@ -1,0 +1,52 @@
+<div class="d-flex bg-light vh-100">
+    <div class="bg-success text-white p-3 shadow" style="width: 250px;">
+        <h4 class="text-white text-center mb-4">
+            <i class="bi bi-speedometer2 me-2"></i>Admin Panel
+        </h4>
+        <hr class="text-white-50">
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item mb-2">
+                <a routerLink="/dashboard" 
+                   routerLinkActive="active" 
+                   class="nav-link text-white d-flex align-items-center" 
+                   ariaCurrentWhenActive="page">
+                   <i class="bi bi-house-fill me-2"></i> DashBoard
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a routerLink="/addadmin" 
+                   routerLinkActive="active" 
+                   class="nav-link text-white d-flex align-items-center" 
+                   ariaCurrentWhenActive="page">
+                   <i class="bi bi-person-plus-fill me-2"></i> Add Admin
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a routerLink="/addproduct" 
+                   routerLinkActive="active" 
+                   class="nav-link text-white d-flex align-items-center"
+                   ariaCurrentWhenActive="page">
+                   <i class="bi bi-box-fill me-2"></i> Add Product
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a routerLink="/products" 
+                   routerLinkActive="active" 
+                   class="nav-link text-white d-flex align-items-center"
+                   ariaCurrentWhenActive="page">
+                   <i class="bi bi-box-fill me-2"></i> Products
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a routerLinkActive="active" 
+                   class="nav-link text-white d-flex align-items-center"
+                   role="button" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                   <i class="bi bi-person-fill-dash me-2"></i>Logout
+                </a>
+            </li>
+                   
+        </ul>
+    </div>
+</div>
+
+<app-logout></app-logout>

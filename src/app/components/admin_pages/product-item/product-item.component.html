@@ -1,0 +1,18 @@
+<div class="card px-2 py-1 d-flex flex-row">
+  <img [src]="product.image_url ? product.image_url : 'assets/blank-page.jpg' " alt="{{product.name}}" class="img-thumbnail me-3" style="width: 80px; height: 80px;">
+  
+  <div class="flex-grow-1 ">
+    <h5>{{ product.name }}</h5>
+    <div class="d-flex justify-content-between">
+        <p class="text-muted">Price : ${{ product.price }}</p>      <!--can add a currency pipe instead of the fixed dollar sign-->
+        <p class="text-muted">Stock : {{ product.stock }}</p>
+
+        <div class="d-flex align-items-center">
+            <button class="btn btn-warning btn-sm ms-3 px-3" routerLink="/products/editproduct">Edit</button>
+            <button class="btn btn-danger btn-sm ms-3" (click)="removeProduct()">Remove</button>
+        </div>
+    </div>
+  </div>
+  
+  
+</div>

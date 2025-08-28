@@ -1,0 +1,43 @@
+<div class="w-50 m-auto mt-5 p-4 rounded-3 bg-success-subtle shadow">
+  <h3 class="text-center mb-4 text-success">Add New Product</h3>
+
+  <form [formGroup]="newProduct" (ngSubmit)="addProduct()">
+
+    <div class="mb-3">
+      <label for="name" class="form-label fw-bold">Name</label>
+      <input formControlName="name" id="name" class="form-control" type="text" placeholder="Enter Product Name">
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label fw-bold">Desciption</label>
+      <input formControlName="description" id="description" class="form-control" type="text" placeholder="Enter Product Description ">
+    </div>
+
+    <div class="mb-3">
+      <label for="brand" class="form-label fw-bold">Brand</label>
+      <input formControlName="brand" id="brand" class="form-control" type="text" placeholder="Enter Product Brand">
+    </div>
+    <!-- Password -->
+    <div class="mb-3">
+      <label for="category" class="form-label fw-bold">Category</label>
+      <input formControlName="category" id="category" class="form-control" type="text" placeholder="Enter Product Category">
+    </div>
+
+    <div class="mb-3">
+      <label for="price" class="form-label fw-bold">Price</label>
+      <input formControlName="price" id="price" class="form-control" type="number" placeholder="Confirm Product Price">
+    </div>
+
+    <div class="mb-3">
+      <label for="stock" class="form-label fw-bold">Stock</label>
+      <input formControlName="stock" id="stock" class="form-control" type="number" placeholder="Confirm Product Stock">
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <!-- Button -->
+        <button [disabled]="newProduct.invalid" class="btn btn-success w-50 mt-3 jus">
+        Add New Product
+        </button>
+    </div>
+  </form>
+</div>

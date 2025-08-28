@@ -1,0 +1,36 @@
+<div class="card px-2 py-1 d-flex flex-row">
+    <img [src]="productEdit.product.image_url ? productEdit.product.image_url : 'assets/blank-page.jpg'" 
+        alt="{{productEdit.product.name}}" class="img-thumbnail me-3" style="width: 80px; height: 80px;">
+    
+    <div class="flex-grow-1">
+        <h5 class="editable" (click)="toggleEditMode()">
+            @if (!productEdit.isEditing) {
+                {{ productEdit.product.name }}
+            } @else {
+                <input type="text" [(ngModel)]="productEdit.product.name" class="form-control" (blur)="toggleEditMode()">
+            }
+        </h5>
+        
+        <div class="d-flex justify-content-between">
+            <p class="text-muted editable" (click)="toggleEditMode()">
+                @if (!productEdit.isEditing) {
+                    Price: ${{ productEdit.product.price }}
+                } @else {
+                    <input type="number" [(ngModel)]="productEdit.product.price" class="form-control" (blur)="toggleEditMode()">
+                }
+            </p>
+
+            <p class="text-muted editable" (click)="toggleEditMode()">
+                @if (!productEdit.isEditing) {
+                    Stock: {{ productEdit.product.stock }}
+                } @else {
+                    <input type="number" [(ngModel)]="productEdit.product.stock" class="form-control" (blur)="toggleEditMode()">
+                }
+            </p>
+        </div>
+        
+        <div class="d-flex align-items-center justify-content-center">
+            <button class="btn btn-warning btn-sm ms-3 px-3" (click)="updateProduct()">Update</button>
+        </div>
+    </div>
+</div>

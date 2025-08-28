@@ -1,0 +1,16 @@
+<div class="container bg-success-subtle mt-5 p-4 rounded-3 shadow-sm w-75">
+  <div class="row g-3">
+    @for (item of Users; track item._id) {
+      <app-user-item class="col-12" [user]="item"></app-user-item>
+    } @empty {
+      <div class="text-center py-5">
+        <h3 class="text-muted mb-4"> No Users Yet</h3>
+      </div>
+    }
+  </div>
+  <div class="d-flex justify-content-center">
+        <button class="btn btn-success mt-4 mb-2 w-75" routerLink="/addAdmin">
+          Add Another Admin
+        </button>
+  </div>
+</div>

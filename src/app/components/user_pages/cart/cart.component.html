@@ -1,0 +1,33 @@
+<div class="container bg-success-subtle mt-5 p-4 rounded-3 shadow-sm w-75">
+  <div class="row g-3">
+    @for (item of CartItems; track item._id) {
+      <app-cart-item class="col-12" [cartItem]="item"></app-cart-item>
+    } @empty {
+      <div class="text-center py-5">
+        <h3 class="text-muted mb-4"> Your cart is empty</h3>
+        <button class="btn btn-success px-4 py-2" routerLink="/shop">
+          Continue Shopping
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (CartItems.length > 0) {
+    <div class="d-flex justify-content-end mt-4">
+      <h5 class="fw-bold">Total Price: 
+        <span class="text-success">${{totalPrice}}</span>
+      </h5>
+    </div>
+
+    <div class="d-flex justify-content-between mt-3">
+      <button class="btn btn-success px-4" routerLink="/shop">
+        Continue Shopping
+      </button>
+      <button class="btn btn-success px-4" routerLink="checkout">
+        Checkout
+      </button>
+    </div>
+
+    <router-outlet></router-outlet>
+  }
+</div>

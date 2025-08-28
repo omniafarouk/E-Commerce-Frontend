@@ -1,0 +1,46 @@
+<div class="w-50 m-auto mt-5 p-4 rounded-3 bg-success-subtle shadow">
+  <h3 class="text-center mb-4 text-success">Register Your Account</h3>
+
+  <form [formGroup]="register" (ngSubmit)="sendData()">
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="email" class="form-label fw-bold">Email</label>
+      <input formControlName="email" id="email" class="form-control" type="email" placeholder="Enter your email">
+    </div>
+
+    <div class="mb-3">
+      <label for="name" class="form-label fw-bold">Name</label>
+      <input formControlName="name" id="name" class="form-control" type="text" placeholder="Enter your Name">
+    </div>
+
+    <div class="mb-3">
+      <label for="phone" class="form-label fw-bold">phone</label>
+      <input formControlName="phone" id="phone" class="form-control" type="number" placeholder="Enter your Phone">
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <label for="password" class="form-label fw-bold">Password</label>
+      <input formControlName="password" id="password" class="form-control" type="password" placeholder="Enter your password">
+    </div>
+
+    <div class="mb-3">
+      <label for="confirmPassword" class="form-label fw-bold">Confirm Password</label>
+      <input formControlName="confirmPassword" id="confirmPassword" class="form-control" type="password" placeholder="Confirm your password">
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <!-- Button -->
+        <button [disabled]="register.invalid" class="btn btn-success w-50 mt-3 jus">
+        Register
+        </button>
+    </div>
+
+    <div class="my-3 d-flex justify-content-center gap-3">
+        <a class="link" role="button" routerLink="/login"> Login </a>
+    </div>
+
+
+  </form>
+</div>

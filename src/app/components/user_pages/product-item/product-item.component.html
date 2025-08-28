@@ -1,0 +1,34 @@
+<div class="card h-100">
+    <img [src]="product.image_url ? product.image_url : 'assets/blank-page.jpg' " alt="{{ product.name }}" 
+        class="card-img-top img-thumbnail" style="height:200px; object-fit:cover;">
+    <div class="card-body">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <div class="d-flex justify-content-between">
+            <p class="card-text">{{ product.brand }}</p>
+            <p class="text-muted">${{ product.price }}</p>
+        </div>
+        <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#detailsModal"  (click)="addToCart(product)" >Add to cart</button>
+            <button  class="btn btn-info" (click) = "viewDetails(product)">View Details</button>
+        </div>    
+    </div>
+</div>
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Added To Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Product was added to cart!
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Ok</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<app-cart-model></app-cart-model>
